@@ -1,4 +1,5 @@
 import app from "./app.js";
+import "./config/initDatabase.js";
 
 const PORT = 5000;
 
