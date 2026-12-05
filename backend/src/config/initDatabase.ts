@@ -1,3 +1,4 @@
+
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +14,7 @@ const schemaPath = path.resolve(
 
 const schema = fs.readFileSync(schemaPath, "utf-8");
 
-db.exec(schema);
-
-console.log("Database initialized successfully!");
+export const initializeDatabase = async () => {
+  await db.query(schema);
+  console.log("Database initialized successfully!");
+};

@@ -1,10 +1,13 @@
-import Database from "better-sqlite3";
-import path from "node:path";
 
-const dbPath = path.join(process.cwd(), "data", "portfolio.db");
+import "dotenv/config";
+import { Pool } from "pg";
 
-const db: Database.Database = new Database(dbPath);
-
-db.pragma("foreign_keys = ON");
+const db = new Pool({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT ?? 5432),
+  database: process.env.DB_NAME,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+});
 
 export default db;
