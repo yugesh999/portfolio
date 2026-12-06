@@ -1,6 +1,7 @@
 import express from "express";
 import healthRoutes from "./routes/health.routes.js";
 import { logger } from "./middleware/logger.middleware.js";
+import projectsRoutes from "./routes/projects.routes.js";
 
 const app = express();
 
@@ -9,5 +10,6 @@ app.use(logger);
 
 // Register API routes
 app.use("/api", healthRoutes);
+app.use("/api/projects", projectsRoutes);
 
 export default app;
