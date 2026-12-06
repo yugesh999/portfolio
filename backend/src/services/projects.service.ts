@@ -67,3 +67,12 @@ export const updateProject = async (
 
   return result.rows[0] ?? null;
 };
+
+export const deleteProject = async (id: number) => {
+  const result = await db.query(
+    "DELETE FROM projects WHERE id = $1 RETURNING *",
+    [id]
+  );
+
+  return result.rows[0] ?? null;
+}
