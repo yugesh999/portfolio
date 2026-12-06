@@ -5,3 +5,12 @@ export const getAllProjects = async () => {
 
   return result.rows;
 };
+
+export const getProjectById = async (id: number) => {
+  const result = await db.query(
+  "SELECT * FROM projects WHERE id = $1",
+  [id]
+);
+
+return result.rows[0] ?? null;
+};
