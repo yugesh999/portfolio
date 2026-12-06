@@ -1,5 +1,4 @@
-import { getAllProjects } from "../services/projects.service.js";
-import { getProjectById } from "../services/projects.service.js";
+import { getAllProjects, getProjectById, createProject } from "../services/projects.service.js";
 import { Request, Response } from "express";
 
 export const getProjects = async (req: Request, res: Response) => {
@@ -31,6 +30,48 @@ export const getProject = async (req: Request, res: Response) => {
   }
 
   res.status(200).json({
+    success: true,
+    data: project,
+  });
+};
+
+export const addProject = async (req: Request, res: Response) => {
+  const { title, description, image_url, github_url, live_url } = req.body;
+
+  // validation for title and description
+  if (
+    typeof title !== "string" ||
+    !title.trim() ||
+    typeof description !== "string" ||
+    !description.trim()
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Title and description are required",
+    });
+  }
+
+  // validation for urls
+  if (
+    (image_url !== null && image_url !== undefined && typeof image_url !== "string") ||
+    (github_url !== null && github_url !== undefined && typeof github_url !== "string") ||
+    (live_url !== null && live_url !== undefined && typeof live_url !== "string")
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Optional project fields must be strings or null",
+    });
+  }
+
+  const project = await createProject(
+    title,
+    description,
+    image_url,
+    github_url,
+    live_url
+  );
+
+  res.status(201).json({
     success: true,
     data: project,
   });
