@@ -1,3 +1,4 @@
+import { Request, Response } from "express";
 import {
   getAllProjects,
   getProjectById,
@@ -5,12 +6,11 @@ import {
   updateProject,
   deleteProject
 } from "../services/projects.service.js";
-import { Request, Response } from "express";
 
 export const getProjects = async (req: Request, res: Response) => {
   const projects = await getAllProjects();
 
-  res.status(200).json({
+  return res.status(200).json({
     success: true,
     data: projects,
   });
@@ -35,7 +35,7 @@ export const getProject = async (req: Request, res: Response) => {
     });
   }
 
-  res.status(200).json({
+  return res.status(200).json({
     success: true,
     data: project,
   });
@@ -77,7 +77,7 @@ export const addProject = async (req: Request, res: Response) => {
     live_url
   );
 
-  res.status(201).json({
+  return res.status(201).json({
     success: true,
     data: project,
   });
@@ -181,7 +181,7 @@ export const removeProject = async (req: Request, res: Response) => {
     });
   }
 
-  res.status(200).json({
+  return res.status(200).json({
     success: true,
     data: project,
   });
