@@ -1,6 +1,4 @@
 import { Router } from "express";
-import { authenticateAdmin } from "../middleware/auth.middleware.js";
-
 import { 
     getProjects, 
     getProject, 
@@ -8,6 +6,7 @@ import {
     editProject,
     removeProject
 } from "../controllers/projects.controller.js";
+import { authenticateAdmin } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
