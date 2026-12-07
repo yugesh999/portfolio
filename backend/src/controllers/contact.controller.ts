@@ -1,5 +1,10 @@
 import { Request, Response } from "express";
-import { createContactMessage } from "../services/contact.service.js";
+import {
+  createContactMessage,
+  getContactMessages,
+  getContactMessageById,
+  deleteContactMessage
+} from "../services/contact.service.js";
 
 export const addContactMessage = async (req: Request, res: Response) => {
   const { name, email, subject, message } = req.body;
@@ -62,3 +67,63 @@ export const addContactMessage = async (req: Request, res: Response) => {
     data: contactMessage,
   });
 }
+
+export const getContacts = async (req: Request, res: Response) => {
+  const contactMessages = await getContactMessages();
+
+  return res.status(200).json({
+    success: true,
+    data: contactMessages,
+  });
+}
+
+export const getContact = async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid contact message ID",
+    });
+  }
+
+  const contactMessage = await getContactMessageById(id);
+
+  if (!contactMessage) {
+    return res.status(404).json({
+      success: false,
+      message: "Contact message not found",
+    });
+  }
+
+  return res.status(200).json({
+    success: true,
+    data: contactMessage,
+  });
+};
+
+export const removeContact = async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid contact message ID",
+    });
+  }
+
+  const deletedMessage = await deleteContactMessage(id);
+
+  if (!deletedMessage) {
+    return res.status(404).json({
+      success: false,
+      message: "Contact message not found",
+    });
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: "Contact message deleted successfully",
+    data: deletedMessage,
+  });
+};
