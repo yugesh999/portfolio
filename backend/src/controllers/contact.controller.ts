@@ -17,7 +17,7 @@ export const addContactMessage = async (req: Request, res: Response) => {
     });
   }
 
-  //email nonenpty
+  // email nonenpty
   if (
     typeof email !== "string" ||
     !email.trim()
@@ -28,7 +28,7 @@ export const addContactMessage = async (req: Request, res: Response) => {
     });
   }
 
-  //email pattern checking
+  // email pattern checking
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const normalizedEmail = email.trim();
   if (
