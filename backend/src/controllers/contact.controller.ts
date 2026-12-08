@@ -7,56 +7,42 @@ import {
   deleteContactMessage
 } from "../services/contact.service.js";
 import { AppError } from "../middleware/error.middleware.js";
+import {
+  validateRequiredString,
+  validateOptionalString,
+  validatePositiveInteger
+} from "../utils/validation.js";
 
 export const addContactMessage = async (req: Request, res: Response) => {
   const { name, email, subject, message } = req.body;
 
-  // name and message validation (non-empty and string)
-  if (
-    typeof name !== "string" ||
-    !name.trim() ||
-    typeof message !== "string" ||
-    !message.trim()
-  ) {
-    throw new AppError("Name and message are required", 400);
-  }
-
-  // email nonenpty
-  if (
-    typeof email !== "string" ||
-    !email.trim()
-  ) {
-    throw new AppError("Email is required", 400);
-  }
+  // name, email and message validation
+  const validatedName = validateRequiredString(name, "Name");
+  const normalizedEmail = validateRequiredString(email, "Email");
+  const validatedMessage = validateRequiredString(message, "Message");
 
   // email pattern checking
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const normalizedEmail = email.trim();
-  if (
-    !emailRegex.test(normalizedEmail)
-  ) {
+
+  if (!emailRegex.test(normalizedEmail)) {
     throw new AppError("Invalid email format", 400);
   }
 
   // subject optional and must be string
-  if (
-    (subject !== null && subject !== undefined && typeof subject !== "string")
-  ) {
-    throw new AppError("Subject must be a string or null", 400);
-  }
+  const validatedSubject = validateOptionalString(subject, "Subject");
 
   const contactMessage = await createContactMessage(
-    name,
+    validatedName,
     normalizedEmail,
-    subject,
-    message
+    validatedSubject ?? null,
+    validatedMessage
   );
 
   return res.status(201).json({
     success: true,
     data: contactMessage,
   });
-}
+};
 
 export const getContacts = async (req: Request, res: Response) => {
   const contactMessages = await getContactMessages();
@@ -65,14 +51,10 @@ export const getContacts = async (req: Request, res: Response) => {
     success: true,
     data: contactMessages,
   });
-}
+};
 
 export const getContact = async (req: Request, res: Response) => {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new AppError("Invalid contact message ID", 400);
-  }
+  const id = validatePositiveInteger(req.params.id, "contact message ID");
 
   const contactMessage = await getContactMessageById(id);
 
@@ -87,11 +69,7 @@ export const getContact = async (req: Request, res: Response) => {
 };
 
 export const removeContact = async (req: Request, res: Response) => {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new AppError("Invalid contact message ID", 400);
-  }
+  const id = validatePositiveInteger(req.params.id, "contact message ID");
 
   const deletedMessage = await deleteContactMessage(id);
 

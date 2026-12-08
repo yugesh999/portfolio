@@ -1,3 +1,4 @@
+
 import { Request, Response } from "express";
 import {
   getAllProjects,
@@ -7,6 +8,11 @@ import {
   deleteProject
 } from "../services/projects.service.js";
 import { AppError } from "../middleware/error.middleware.js";
+import {
+  validateRequiredString,
+  validateOptionalString,
+  validatePositiveInteger
+} from "../utils/validation.js";
 
 export const getProjects = async (req: Request, res: Response) => {
   const projects = await getAllProjects();
@@ -18,11 +24,7 @@ export const getProjects = async (req: Request, res: Response) => {
 };
 
 export const getProject = async (req: Request, res: Response) => {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new AppError("Invalid project ID", 400);
-  }
+  const id = validatePositiveInteger(req.params.id, "project ID");
 
   const project = await getProjectById(id);
 
@@ -40,30 +42,20 @@ export const addProject = async (req: Request, res: Response) => {
   const { title, description, image_url, github_url, live_url } = req.body;
 
   // validation for title and description
-  if (
-    typeof title !== "string" ||
-    !title.trim() ||
-    typeof description !== "string" ||
-    !description.trim()
-  ) {
-    throw new AppError("Title and description are required", 400);
-  }
+  const validatedTitle = validateRequiredString(title, "Title");
+  const validatedDescription = validateRequiredString(description, "Description");
 
   // validation for urls
-  if (
-    (image_url !== null && image_url !== undefined && typeof image_url !== "string") ||
-    (github_url !== null && github_url !== undefined && typeof github_url !== "string") ||
-    (live_url !== null && live_url !== undefined && typeof live_url !== "string")
-  ) {
-    throw new AppError("Optional project fields must be strings or null", 400);
-  }
+  const validatedImageUrl = validateOptionalString(image_url, "Image URL");
+  const validatedGithubUrl = validateOptionalString(github_url, "GitHub URL");
+  const validatedLiveUrl = validateOptionalString(live_url, "Live URL");
 
   const project = await createProject(
-    title,
-    description,
-    image_url,
-    github_url,
-    live_url
+    validatedTitle,
+    validatedDescription,
+    validatedImageUrl ?? null,
+    validatedGithubUrl ?? null,
+    validatedLiveUrl ?? null
   );
 
   return res.status(201).json({
@@ -73,11 +65,7 @@ export const addProject = async (req: Request, res: Response) => {
 };
 
 export const editProject = async (req: Request, res: Response) => {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new AppError("Invalid project ID", 400);
-  }
+  const id = validatePositiveInteger(req.params.id, "project ID");
 
   const { title, description, image_url, github_url, live_url } = req.body;
 
@@ -92,38 +80,27 @@ export const editProject = async (req: Request, res: Response) => {
     throw new AppError("At least one field must be provided", 400);
   }
 
-  // when fiels are defined validating the fields
-  if (
-    (title !== undefined &&
-      (typeof title !== "string" || !title.trim())) ||
-    (description !== undefined &&
-      (typeof description !== "string" || !description.trim()))
-  ) {
-    throw new AppError("Title and description must be non-empty strings", 400);
-  }
+  // when fields are defined validating the fields
+  const validatedTitle =
+    title === undefined ? undefined : validateRequiredString(title, "Title");
 
-  // urls fields defined or not 
-  if (
-    (image_url !== undefined &&
-      image_url !== null &&
-      typeof image_url !== "string") ||
-    (github_url !== undefined &&
-      github_url !== null &&
-      typeof github_url !== "string") ||
-    (live_url !== undefined &&
-      live_url !== null &&
-      typeof live_url !== "string")
-  ) {
-    throw new AppError("Optional project fields must be strings or null", 400);
-  }
+  const validatedDescription =
+    description === undefined
+      ? undefined
+      : validateRequiredString(description, "Description");
+
+  // urls fields defined or not
+  const validatedImageUrl = validateOptionalString(image_url, "Image URL");
+  const validatedGithubUrl = validateOptionalString(github_url, "GitHub URL");
+  const validatedLiveUrl = validateOptionalString(live_url, "Live URL");
 
   const project = await updateProject(
     id,
-    title,
-    description,
-    image_url,
-    github_url,
-    live_url
+    validatedTitle,
+    validatedDescription,
+    validatedImageUrl,
+    validatedGithubUrl,
+    validatedLiveUrl
   );
 
   if (!project) {
@@ -137,11 +114,7 @@ export const editProject = async (req: Request, res: Response) => {
 };
 
 export const removeProject = async (req: Request, res: Response) => {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new AppError("Invalid project ID", 400);
-  }
+  const id = validatePositiveInteger(req.params.id, "project ID");
 
   const project = await deleteProject(id);
 

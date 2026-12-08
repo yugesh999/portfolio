@@ -3,15 +3,15 @@ import type { Request, Response } from "express";
 import { generateToken } from "../utils/jwt.js";
 import { loginAdmin } from "../services/admin.service.js";
 import { AppError } from "../middleware/error.middleware.js";
+import { validateRequiredString } from "../utils/validation.js";
 
 export const adminLogin = async (req: Request, res: Response) => {
   const { email, password } = req.body;
 
-  if (!email || !password) {
-    throw new AppError("Email and password are required", 400);
-  }
+  const validatedEmail = validateRequiredString(email, "Email");
+  const validatedPassword = validateRequiredString(password, "Password");
 
-  const admin = await loginAdmin(email, password);
+  const admin = await loginAdmin(validatedEmail, validatedPassword);
 
   if (!admin) {
     throw new AppError("Invalid email or password", 401);
