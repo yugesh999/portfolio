@@ -1,9 +1,13 @@
 import express from "express";
 import healthRoutes from "./routes/health.routes.js";
-import { logger } from "./middleware/logger.middleware.js";
 import projectsRoutes from "./routes/projects.routes.js";
 import contactRoutes from "./routes/contact.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
+import { logger } from "./middleware/logger.middleware.js";
+import {
+  notFoundHandler,
+  globalErrorHandler,
+} from "./middleware/error.middleware.js";
 
 const app = express();
 
@@ -14,6 +18,13 @@ app.use(logger);
 app.use("/api", healthRoutes);
 app.use("/api/projects", projectsRoutes);
 app.use("/api/contact-messages", contactRoutes);
-app.use("/api/admin", adminRoutes)
+app.use("/api/admin", adminRoutes);
+
+// Handle unknown routes
+app.use(notFoundHandler);
+
+// Handle application errors
+app.use(globalErrorHandler);
+
 
 export default app;

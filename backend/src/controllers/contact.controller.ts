@@ -1,3 +1,4 @@
+
 import { Request, Response } from "express";
 import {
   createContactMessage,
@@ -5,6 +6,7 @@ import {
   getContactMessageById,
   deleteContactMessage
 } from "../services/contact.service.js";
+import { AppError } from "../middleware/error.middleware.js";
 
 export const addContactMessage = async (req: Request, res: Response) => {
   const { name, email, subject, message } = req.body;
@@ -16,10 +18,7 @@ export const addContactMessage = async (req: Request, res: Response) => {
     typeof message !== "string" ||
     !message.trim()
   ) {
-    return res.status(400).json({
-      success: false,
-      message: "Name and message are required",
-    });
+    throw new AppError("Name and message are required", 400);
   }
 
   // email nonenpty
@@ -27,10 +26,7 @@ export const addContactMessage = async (req: Request, res: Response) => {
     typeof email !== "string" ||
     !email.trim()
   ) {
-    return res.status(400).json({
-      success: false,
-      message: "Email is required"
-    });
+    throw new AppError("Email is required", 400);
   }
 
   // email pattern checking
@@ -39,20 +35,14 @@ export const addContactMessage = async (req: Request, res: Response) => {
   if (
     !emailRegex.test(normalizedEmail)
   ) {
-    return res.status(400).json({
-      success: false,
-      message: "Invalid email format",
-    });
+    throw new AppError("Invalid email format", 400);
   }
 
   // subject optional and must be string
   if (
     (subject !== null && subject !== undefined && typeof subject !== "string")
   ) {
-    return res.status(400).json({
-      success: false,
-      message: "Subject must be a string or null"
-    });
+    throw new AppError("Subject must be a string or null", 400);
   }
 
   const contactMessage = await createContactMessage(
@@ -81,19 +71,13 @@ export const getContact = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
 
   if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({
-      success: false,
-      message: "Invalid contact message ID",
-    });
+    throw new AppError("Invalid contact message ID", 400);
   }
 
   const contactMessage = await getContactMessageById(id);
 
   if (!contactMessage) {
-    return res.status(404).json({
-      success: false,
-      message: "Contact message not found",
-    });
+    throw new AppError("Contact message not found", 404);
   }
 
   return res.status(200).json({
@@ -106,19 +90,13 @@ export const removeContact = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
 
   if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({
-      success: false,
-      message: "Invalid contact message ID",
-    });
+    throw new AppError("Invalid contact message ID", 400);
   }
 
   const deletedMessage = await deleteContactMessage(id);
 
   if (!deletedMessage) {
-    return res.status(404).json({
-      success: false,
-      message: "Contact message not found",
-    });
+    throw new AppError("Contact message not found", 404);
   }
 
   return res.status(200).json({
