@@ -55,7 +55,7 @@ router.get("/:id", getProject);
  *     summary: Create a new project
  *     tags: [Projects]
  *     security:
- *       - bearerAuth: []
+ *       - cookieAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -98,7 +98,7 @@ router.post("/", authenticateAdmin, addProject);
  *     summary: Update an existing project
  *     tags: [Projects]
  *     security:
- *       - bearerAuth: []
+ *       - cookieAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -145,7 +145,7 @@ router.patch("/:id", authenticateAdmin, editProject);
  *     summary: Delete a project
  *     tags: [Projects]
  *     security:
- *       - bearerAuth: []
+ *       - cookieAuth: []
  *     parameters:
  *       - in: path
  *         name: id
