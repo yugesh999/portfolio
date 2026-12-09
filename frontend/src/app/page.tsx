@@ -147,6 +147,87 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="contact" className="min-h-[60vh]">
+          <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
+            <h2 className="text-3xl font-bold">
+              Get In Touch
+            </h2>
+
+            <p className="mt-6 max-w-xl text-muted leading-relaxed">
+              Have a question, an opportunity, or just want to connect? Feel free to reach
+              out. I'd be happy to hear from you.
+            </p>
+
+            <form className="mt-8 max-w-xl">
+              <div>
+                <label htmlFor="name" className="mb-2 block text-sm font-medium">
+                  Name
+                </label>
+
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                  className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-foreground outline-none focus:border-accent"
+                />
+              </div>
+
+              <div className="mt-6">
+                <label htmlFor="email" className="mb-2 block text-sm font-medium">
+                  Email
+                </label>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Your email address"
+                  required
+                  className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-foreground outline-none focus:border-accent"
+                />
+              </div>
+
+              <div className="mt-6">
+                <label htmlFor="subject" className="mb-2 block text-sm font-medium">
+                  Subject <span className="text-muted">(Optional)</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  placeholder="What's this about?"
+                  className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-foreground outline-none focus:border-accent"
+                />
+              </div>
+
+              <div className="mt-6">
+                <label htmlFor="message" className="mb-2 block text-sm font-medium">
+                  Message
+                </label>
+
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={5}
+                  placeholder="Write your message..."
+                  required
+                  className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-foreground outline-none focus:border-accent"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="mt-6 rounded-xl bg-accent px-6 py-3 font-medium text-background transition-all hover:-translate-y-1 hover:opacity-80"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </section>
+
       </main>
     </>
   );
