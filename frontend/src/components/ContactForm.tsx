@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { sendContactMessage } from "@/lib/api/contact";
+import { sendContactMessage } from "@/lib/api/contact-messages";
 
 function ContactForm() {
   const [formData, setFormData] = useState({

@@ -1,5 +1,11 @@
 import { Router } from "express";
-import { adminLogin } from "../controllers/admin.controller.js";
+import {
+  adminLogin,
+  adminLogout,
+  adminMe,
+} from "../controllers/admin.controller.js";
+
+import { authenticateAdmin } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -16,7 +22,7 @@ const router = Router();
  *   post:
  *     summary: Admin login
  *     tags: [Admin]
- *     description: Authenticate an administrator and receive a JWT token.
+ *     description: Authenticate an administrator and set an HttpOnly authentication cookie.
  *     requestBody:
  *       required: true
  *       content:
@@ -36,12 +42,48 @@ const router = Router();
  *                 example: your-password
  *     responses:
  *       200:
- *         description: Login successful. Returns a JWT token.
+ *         description: Login successful. Sets the admin_token HttpOnly cookie.
  *       400:
  *         description: Email or password is missing or invalid.
  *       401:
  *         description: Invalid admin credentials.
  */
 router.post("/login", adminLogin);
+
+/**
+ * @swagger
+ * /api/admin/logout:
+ *   post:
+ *     summary: Admin logout
+ *     tags: [Admin]
+ *     description: Log out the administrator by clearing the authentication cookie.
+ *     responses:
+ *       200:
+ *         description: Logout successful.
+ *       500:
+ *         description: Internal server error.
+ */
+router.post("/logout", adminLogout);
+
+/**
+ * @swagger
+ * /api/admin/me:
+ *   get:
+ *     summary: Get authenticated admin
+ *     tags: [Admin]
+ *     security:
+ *       - cookieAuth: []
+ *     description: Returns the currently authenticated administrator using the HttpOnly authentication cookie.
+ *     responses:
+ *       200:
+ *         description: Admin information retrieved successfully.
+ *       401:
+ *         description: Authentication cookie is missing, invalid, or expired.
+ *       404:
+ *         description: Admin account not found.
+ *       500:
+ *         description: Internal server error.
+ */
+router.get("/me", authenticateAdmin, adminMe);
 
 export default router;

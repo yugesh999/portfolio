@@ -13,19 +13,23 @@ export const authenticateAdmin = (
   res: Response,
   next: NextFunction
 ) => {
-  const authHeader = req.headers.authorization;
+  const token = req.cookies.admin_token;
 
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  if (!token) {
     return res.status(401).json({
       success: false,
-      message: "Authentication token is required"
+      message: "Authentication token is required",
     });
   }
 
-  const token = authHeader.split(" ")[1];
-
   try {
-    jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, JWT_SECRET);
+
+    if (typeof decoded === "string" || typeof decoded.adminId !== "number") {
+      throw new Error("Invalid token payload");
+    }
+
+    res.locals.adminId = decoded.adminId;
 
     next();
   } catch {

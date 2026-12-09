@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 import { authenticateAdmin } from "../middleware/auth.middleware.js";
 import {
@@ -57,7 +58,7 @@ router.post("/", addContactMessage);
  *     summary: Get all contact messages
  *     tags: [Contact Messages]
  *     security:
- *       - bearerAuth: []
+ *       - cookieAuth: []
  *     responses:
  *       200:
  *         description: Contact messages retrieved successfully
@@ -73,7 +74,7 @@ router.get("/", authenticateAdmin, getContacts);
  *     summary: Get a contact message by ID
  *     tags: [Contact Messages]
  *     security:
- *       - bearerAuth: []
+ *       - cookieAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -100,7 +101,7 @@ router.get("/:id", authenticateAdmin, getContact);
  *     summary: Delete a contact message
  *     tags: [Contact Messages]
  *     security:
- *       - bearerAuth: []
+ *       - cookieAuth: []
  *     parameters:
  *       - in: path
  *         name: id

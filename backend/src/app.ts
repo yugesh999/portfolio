@@ -11,18 +11,30 @@ import {
 import swaggerUi from "swagger-ui-express";
 import swaggerSpec from "./config/swagger.js";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
 const app = express();
 
 app.use(
   cors({
     origin: "http://localhost:3000",
+    credentials: true,
   })
 );
 
+app.use(cookieParser());
+
 app.use(express.json());
 app.use(logger);
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    swaggerOptions: {
+      withCredentials: true,
+    },
+  })
+);
 
 // Register API routes
 app.use("/api", healthRoutes);
