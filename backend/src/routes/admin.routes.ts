@@ -4,6 +4,7 @@ import {
   adminLogout,
   adminMe,
 } from "../controllers/admin.controller.js";
+import { verifyCsrf } from "../middleware/csrf.middleware.js";
 
 import { authenticateAdmin } from "../middleware/auth.middleware.js";
 
@@ -63,7 +64,7 @@ router.post("/login", adminLogin);
  *       500:
  *         description: Internal server error.
  */
-router.post("/logout", adminLogout);
+router.post("/logout", verifyCsrf, authenticateAdmin, adminLogout);
 
 /**
  * @swagger

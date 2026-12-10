@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 import {
     getProjects,
@@ -8,6 +7,7 @@ import {
     removeProject
 } from "../controllers/projects.controller.js";
 import { authenticateAdmin } from "../middleware/auth.middleware.js";
+import { verifyCsrf } from "../middleware/csrf.middleware.js";
 
 const router = Router();
 
@@ -89,7 +89,7 @@ router.get("/:id", getProject);
  *       401:
  *         description: Unauthorized
  */
-router.post("/", authenticateAdmin, addProject);
+router.post("/", verifyCsrf, authenticateAdmin, addProject);
 
 /**
  * @swagger
@@ -136,7 +136,7 @@ router.post("/", authenticateAdmin, addProject);
  *       404:
  *         description: Project not found
  */
-router.patch("/:id", authenticateAdmin, editProject);
+router.patch("/:id", verifyCsrf, authenticateAdmin, editProject);
 
 /**
  * @swagger
@@ -163,6 +163,6 @@ router.patch("/:id", authenticateAdmin, editProject);
  *       404:
  *         description: Project not found
  */
-router.delete("/:id", authenticateAdmin, removeProject);
+router.delete("/:id", verifyCsrf, authenticateAdmin, removeProject);
 
 export default router;

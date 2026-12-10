@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 import { authenticateAdmin } from "../middleware/auth.middleware.js";
 import {
@@ -7,6 +6,7 @@ import {
     getContact,
     removeContact
 } from "../controllers/contact.controller.js";
+import { verifyCsrf } from "../middleware/csrf.middleware.js";
 
 const router = Router();
 
@@ -119,6 +119,6 @@ router.get("/:id", authenticateAdmin, getContact);
  *       404:
  *         description: Contact message not found
  */
-router.delete("/:id", authenticateAdmin, removeContact);
+router.delete("/:id", verifyCsrf, authenticateAdmin, removeContact);
 
 export default router;

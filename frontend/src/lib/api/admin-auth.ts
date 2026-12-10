@@ -56,3 +56,26 @@ export async function logoutAdmin(): Promise<void> {
     throw new Error(errorData.message);
   }
 }
+
+
+type AdminMeResponse = {
+  success: boolean;
+  admin: Admin;
+};
+
+export async function getCurrentAdmin(): Promise<AdminMeResponse> {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api/admin/me`,
+    {
+      method: "GET",
+      credentials: "include",
+    }
+  );
+
+  if (!response.ok) {
+    const errorData: ApiErrorResponse = await response.json();
+    throw new Error(errorData.message);
+  }
+
+  return response.json() as Promise<AdminMeResponse>;
+}
