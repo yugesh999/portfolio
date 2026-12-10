@@ -10,7 +10,7 @@ function Projects() {
           Here are some projects that demonstrate my learning and development journey.
         </p>
 
-        <div className="mt-8 rounded-xl border border-border bg-surface p-6">
+        <div className="mt-8 max-w-2xl rounded-xl border border-border bg-surface p-6">
           <h3 className="text-xl font-semibold">
             Sample Project
           </h3>

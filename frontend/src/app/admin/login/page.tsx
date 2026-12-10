@@ -2,16 +2,17 @@
 
 import { useState } from "react";
 import { loginAdmin } from "@/lib/api/admin-auth";
+import { useRouter } from "next/navigation";
 
 export default function AdminLoginPage() {
+
+  const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-
-  const [successMessage, setSuccessMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -20,13 +21,12 @@ export default function AdminLoginPage() {
     setErrorMessage("");
 
     try {
-      const response = await loginAdmin({
+      await loginAdmin({
         email,
         password,
       });
 
-      console.log(response);
-      setSuccessMessage(response.message);
+      router.replace("/admin/dashboard");
     } catch (error) {
       if (error instanceof Error) {
         setErrorMessage(error.message);
@@ -104,12 +104,6 @@ export default function AdminLoginPage() {
             </p>
           )}
 
-          {successMessage && (
-            <p className="mt-4 text-center text-sm text-green-400" role="status">
-              {successMessage}
-            </p>
-          )}
-          
           <a
             href="/"
             className="mt-6 block text-center text-sm text-muted transition hover:text-accent"

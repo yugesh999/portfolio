@@ -31,7 +31,7 @@ const createAdmin = async () => {
 
 createAdmin()
     .catch((error) => {
-        console.error("Failed to create admin:", error.message);
+        console.error("Failed to create admin:", error);
         process.exitCode = 1;
     })
     .finally(async () => {
