@@ -15,9 +15,15 @@ import cookieParser from "cookie-parser";
 
 const app = express();
 
+const FRONTEND_URL = process.env.FRONTEND_URL;
+
+if (!FRONTEND_URL) {
+  throw new Error("FRONTEND_URL is not defined in environment variables");
+}
+
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: FRONTEND_URL,
     credentials: true,
   })
 );
