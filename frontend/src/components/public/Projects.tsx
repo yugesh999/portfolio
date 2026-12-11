@@ -13,14 +13,14 @@ async function Projects() {
   return (
     <section
       id="projects"
-      className="flex min-h-[calc(100vh-4rem)] scroll-mt-16 items-center justify-center px-4 py-12 sm:px-6"
+      className="flex min-h-[calc(100vh-4rem)] scroll-mt-16 items-center justify-center px-8 py-12"
     >
       <div className="w-full max-w-2xl">
-        <h2 className="text-2xl font-bold sm:text-3xl">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
           Projects
         </h2>
 
-        <p className="mt-6 text-sm leading-relaxed text-muted sm:text-base">
+        <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">
           Here are some projects I'm currently working on.
         </p>
 
@@ -28,17 +28,17 @@ async function Projects() {
           {projects.map((project) => (
             <div
               key={project.id}
-              className="rounded-xl border border-border bg-surface p-4 sm:p-6"
+              className="rounded-xl border border-border bg-surface p-5 sm:p-6"
             >
               <h3 className="text-lg font-semibold sm:text-xl">
                 {project.title}
               </h3>
 
-              <p className="mt-3 text-sm leading-relaxed text-muted">
+              <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
                 {project.description}
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-3">
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
                 {project.github_url && (
                   <a
                     href={project.github_url}
