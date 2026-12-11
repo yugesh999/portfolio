@@ -2,8 +2,11 @@ import ContactForm from "@/components/public/ContactForm";
 
 function Contact() {
   return (
-    <section id="contact" className="min-h-[60vh]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
+    <section
+      id="contact"
+      className="flex min-h-[calc(100vh-4rem)] scroll-mt-16 items-center justify-center px-4 py-12 sm:px-6"
+    >
+      <div className="w-full max-w-2xl">
         <h2 className="text-3xl font-bold">
           Get In Touch
         </h2>
