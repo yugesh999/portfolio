@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import { sendContactMessage } from "@/lib/api/contact-messages";
 
 function ContactForm() {
@@ -11,12 +12,21 @@ function ContactForm() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-
   const [submitMessage, setSubmitMessage] = useState("");
-
   const [submitStatus, setSubmitStatus] = useState<
     "success" | "error" | ""
   >("");
+
+  useEffect(() => {
+    if (submitStatus !== "success") return;
+
+    const timer = setTimeout(() => {
+      setSubmitMessage("");
+      setSubmitStatus("");
+    }, 4000);
+
+    return () => clearTimeout(timer);
+  }, [submitStatus]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,6 +48,7 @@ function ContactForm() {
       });
     } catch (error) {
       setSubmitStatus("error");
+
       if (error instanceof Error) {
         setSubmitMessage(error.message);
       } else {
@@ -49,10 +60,7 @@ function ContactForm() {
   };
 
   return (
-    <form
-      className="mt-8 max-w-xl"
-      onSubmit={handleSubmit}
-    >
+    <form className="mt-8 w-full max-w-xl" onSubmit={handleSubmit}>
       <div>
         <label htmlFor="name" className="mb-2 block text-sm font-medium">
           Name
@@ -68,7 +76,7 @@ function ContactForm() {
           onChange={(e) =>
             setFormData({ ...formData, name: e.target.value })
           }
-          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-foreground outline-none focus:border-accent"
+          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-base text-foreground outline-none focus:border-accent"
         />
       </div>
 
@@ -87,7 +95,7 @@ function ContactForm() {
           onChange={(e) =>
             setFormData({ ...formData, email: e.target.value })
           }
-          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-foreground outline-none focus:border-accent"
+          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-base text-foreground outline-none focus:border-accent"
         />
       </div>
 
@@ -105,7 +113,7 @@ function ContactForm() {
           onChange={(e) =>
             setFormData({ ...formData, subject: e.target.value })
           }
-          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-foreground outline-none focus:border-accent"
+          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-base text-foreground outline-none focus:border-accent"
         />
       </div>
 
@@ -124,13 +132,14 @@ function ContactForm() {
           onChange={(e) =>
             setFormData({ ...formData, message: e.target.value })
           }
-          className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-foreground outline-none focus:border-accent"
+          className="w-full resize-y rounded-lg border border-border bg-surface px-4 py-3 text-base text-foreground outline-none focus:border-accent"
         />
       </div>
 
       <button
-        type="submit" disabled={isSubmitting}
-        className="mt-6 rounded-xl bg-accent px-6 py-3 font-medium text-background transition-all hover:-translate-y-1 hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+        type="submit"
+        disabled={isSubmitting}
+        className="mt-6 w-full rounded-xl bg-accent px-6 py-3 font-medium text-background transition-all hover:-translate-y-1 hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50 sm:w-fit"
       >
         {isSubmitting ? "Sending..." : "Send Message"}
       </button>
@@ -144,8 +153,8 @@ function ContactForm() {
           {submitMessage}
         </p>
       )}
-    </form>);
+    </form>
+  );
 }
 
 export default ContactForm;
-
