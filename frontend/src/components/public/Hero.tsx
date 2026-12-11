@@ -2,7 +2,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 sm:px-6"
+      className="flex min-h-[calc(100vh-4rem)] scroll-mt-16 items-center justify-center px-4 sm:px-6"
     >
       <div className="w-full max-w-2xl">
         <p className="mt-3 text-accent text-sm font-medium">
@@ -13,11 +13,11 @@ function Hero() {
           Yugesh.
         </h1>
 
-        <p className="mt-4 text-2xl text-muted">
+        <p className="mt-4 text-xl text-muted sm:text-2xl">
           Aspiring Full-Stack Developer
         </p>
 
-        <p className="mt-6 max-w-2xl text-muted leading-relaxed">
+        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           I'm learning to build web applications using modern frontend
           and backend technologies.
         </p>
@@ -27,7 +27,7 @@ function Hero() {
           my development skills through hands-on projects.
         </p>
 
-        <div className="mt-8 flex items-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
           <a
             href="#projects"
             className="flex w-fit rounded-xl bg-accent px-6 py-3 font-medium text-background transition-all hover:-translate-y-1 hover:opacity-80"
