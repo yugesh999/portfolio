@@ -10,6 +10,9 @@ function Navbar() {
           <a href="#about" className="transition-colors hover:text-accent">
             About
           </a>
+          <a href="#skills" className="transition-colors hover:text-accent">
+            Skills
+          </a>
           <a href="#projects" className="transition-colors hover:text-accent">
             Projects
           </a>

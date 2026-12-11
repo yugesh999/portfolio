@@ -2,9 +2,9 @@ function Hero() {
   return (
     <section
       id="home"
-      className="flex min-h-[80vh] flex-col justify-center"
+      className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 sm:px-6"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="w-full max-w-2xl">
         <p className="mt-3 text-accent text-sm font-medium">
           Hello, I'm
         </p>
@@ -14,16 +14,17 @@ function Hero() {
         </h1>
 
         <p className="mt-4 text-2xl text-muted">
-          Full-Stack Developer
+          Aspiring Full-Stack Developer
         </p>
 
         <p className="mt-6 max-w-2xl text-muted leading-relaxed">
-          I build web applications and enjoy turning ideas into practical,
-          user-friendly experiences.
+          I'm learning to build web applications using modern frontend
+          and backend technologies.
         </p>
 
         <p className="mt-4 text-sm text-muted">
-          Focused on building clean, functional, and user-friendly web experiences.
+          I enjoy exploring new technologies, solving problems, and improving
+          my development skills through hands-on projects.
         </p>
 
         <div className="mt-8 flex items-center gap-4">

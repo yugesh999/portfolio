@@ -2,17 +2,16 @@ function About() {
   return (
     <section
       id="about"
-      className="min-h-[60vh]"
-    >
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
+      className="flex min-h-[calc(100vh-4rem)] scroll-mt-16 items-center justify-center px-4 sm:px-6"
+      >
+      <div className="w-full max-w-2xl">
         <h2 className="text-3xl font-bold">
           About Me
         </h2>
 
         <p className="mt-6 max-w-2xl text-muted leading-relaxed">
-          I'm a developer who enjoys learning new technologies and building practical
-          web applications. I focus on writing clean code and understanding how things
-          work under the hood.
+          I'm learning full-stack web development and enjoy building practical web applications.
+          I like learning new things and improving my coding skills.
         </p>
 
         <p className="mt-4 max-w-2xl text-sm text-muted">
