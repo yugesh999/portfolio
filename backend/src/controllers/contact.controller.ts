@@ -21,6 +21,13 @@ export const addContactMessage = async (req: Request, res: Response) => {
   const normalizedEmail = validateRequiredString(email, "Email");
   const validatedMessage = validateRequiredString(message, "Message");
 
+  // name validation
+  const nameRegex = /^[\p{L}\p{M}]+(?:[ '\u2019.-][\p{L}\p{M}]+)*$/u;
+
+  if (validatedName.length < 2 || !nameRegex.test(validatedName)) {
+    throw new AppError("Please enter a valid name", 400);
+  }
+
   // email pattern checking
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -30,6 +37,19 @@ export const addContactMessage = async (req: Request, res: Response) => {
 
   // subject optional and must be string
   const validatedSubject = validateOptionalString(subject, "Subject");
+
+  const subjectRegex = /^[\p{L}\p{M}\p{N}\s.,!?;:'"()\-]*$/u;
+
+  if (
+    validatedSubject !== undefined &&
+    validatedSubject !== null &&
+    (
+      validatedSubject.length > 100 ||
+      !subjectRegex.test(validatedSubject)
+    )
+  ) {
+    throw new AppError("Please enter a valid subject (maximum 100 characters)", 400);
+  }
 
   const contactMessage = await createContactMessage(
     validatedName,
