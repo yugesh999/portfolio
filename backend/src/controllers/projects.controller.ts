@@ -9,8 +9,9 @@ import {
 } from "../services/projects.service.js";
 import { AppError } from "../middleware/error.middleware.js";
 import {
-  validateRequiredString,
-  validateOptionalString,
+  validateProjectTitle,
+  validateProjectDescription,
+  validateOptionalUrl,
   validatePositiveInteger
 } from "../utils/validation.js";
 
@@ -42,13 +43,13 @@ export const addProject = async (req: Request, res: Response) => {
   const { title, description, image_url, github_url, live_url } = req.body;
 
   // validation for title and description
-  const validatedTitle = validateRequiredString(title, "Title");
-  const validatedDescription = validateRequiredString(description, "Description");
+  const validatedTitle = validateProjectTitle(title);
+  const validatedDescription = validateProjectDescription(description);
 
   // validation for urls
-  const validatedImageUrl = validateOptionalString(image_url, "Image URL");
-  const validatedGithubUrl = validateOptionalString(github_url, "GitHub URL");
-  const validatedLiveUrl = validateOptionalString(live_url, "Live URL");
+  const validatedImageUrl = validateOptionalUrl(image_url, "Image URL");
+  const validatedGithubUrl = validateOptionalUrl(github_url, "GitHub URL");
+  const validatedLiveUrl = validateOptionalUrl(live_url, "Live URL");
 
   const project = await createProject(
     validatedTitle,
@@ -82,17 +83,17 @@ export const editProject = async (req: Request, res: Response) => {
 
   // when fields are defined validating the fields
   const validatedTitle =
-    title === undefined ? undefined : validateRequiredString(title, "Title");
+    title === undefined ? undefined : validateProjectTitle(title);
 
   const validatedDescription =
     description === undefined
       ? undefined
-      : validateRequiredString(description, "Description");
+      : validateProjectDescription(description);
 
   // urls fields defined or not
-  const validatedImageUrl = validateOptionalString(image_url, "Image URL");
-  const validatedGithubUrl = validateOptionalString(github_url, "GitHub URL");
-  const validatedLiveUrl = validateOptionalString(live_url, "Live URL");
+  const validatedImageUrl = validateOptionalUrl(image_url, "Image URL");
+  const validatedGithubUrl = validateOptionalUrl(github_url, "GitHub URL");
+  const validatedLiveUrl = validateOptionalUrl(live_url, "Live URL");
 
   const project = await updateProject(
     id,
