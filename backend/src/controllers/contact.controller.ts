@@ -28,6 +28,22 @@ export const addContactMessage = async (req: Request, res: Response) => {
     throw new AppError("Please enter a valid name", 400);
   }
 
+  if (validatedName.length > 100) {
+    throw new AppError("Name must be 100 characters or fewer", 400);
+  }
+
+  if (normalizedEmail.length > 254) {
+    throw new AppError("Email must be 254 characters or fewer", 400);
+  }
+
+  if (validatedMessage.length > 2000) {
+    throw new AppError("Message must be 2000 characters or fewer", 400);
+  }
+
+  if (!/\p{L}/u.test(validatedMessage)) {
+    throw new AppError("Message must contain at least one letter", 400);
+  }
+
   // email pattern checking
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

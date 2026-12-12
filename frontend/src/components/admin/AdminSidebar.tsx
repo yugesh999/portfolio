@@ -1,46 +1,61 @@
 import Link from "next/link";
 
 type AdminSidebarProps = {
+  isOpen: boolean;
+  onClose: () => void;
   onLogout: () => void;
 };
 
-export default function AdminSidebar({ onLogout }: AdminSidebarProps) {
+const linkClass =
+  "rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-background hover:text-white md:text-[15px]";
+
+export default function AdminSidebar({
+  isOpen,
+  onClose,
+  onLogout,
+}: AdminSidebarProps) {
   return (
-    <aside className="flex min-h-screen w-64 border-r border-border flex-col  bg-surface p-6">
-      <h2 className="mb-10 text-xl font-semibold tracking-tight text-foreground">
-        Portfolio Admin
-      </h2>
+    <aside
+      className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-surface p-6 transition-transform duration-200 md:static md:min-h-screen md:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+    >
+      <div className="mb-10 flex items-center justify-between">
+        <h2 className="text-lg font-semibold tracking-tight text-foreground md:text-xl">
+          Portfolio Admin<span className="text-accent">.</span>
+        </h2>
+
+        <button
+          onClick={onClose}
+          aria-label="Close menu"
+          className="rounded-lg px-2 py-1 text-muted transition-colors hover:text-white md:hidden"
+        >
+          ✕
+        </button>
+      </div>
 
       <nav className="flex flex-1 flex-col gap-2">
-        <Link
-          href="/admin/dashboard"
-          className="rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-background hover:text-foreground"
-        >
+        <Link href="/admin/dashboard" onClick={onClose} className={linkClass}>
           Dashboard
         </Link>
 
-        <Link
-          href="/admin/projects"
-          className="rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-background hover:text-foreground"
-        >
+        <Link href="/admin/projects" onClick={onClose} className={linkClass}>
           Projects
         </Link>
 
-        <Link
-          href="/admin/messages"
-          className="rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-background hover:text-foreground"
-        >
+        <Link href="/admin/messages" onClick={onClose} className={linkClass}>
           Contact Messages
         </Link>
 
         <button
-          onClick={onLogout}
-          className="mt-auto w-full rounded-lg px-3 py-2 text-left text-sm text-muted transition hover:bg-background hover:text-foreground"
+          onClick={() => {
+            onClose();
+            onLogout();
+          }}
+          className={`mt-auto w-full text-left ${linkClass}`}
         >
           Logout
         </button>
       </nav>
-
     </aside>
   );
 }

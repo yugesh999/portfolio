@@ -139,6 +139,7 @@ function ContactForm() {
           type="text"
           id="name"
           name="name"
+          maxLength={100}
           placeholder="Your name"
           required
           value={formData.name}
@@ -156,6 +157,7 @@ function ContactForm() {
           type="email"
           id="email"
           name="email"
+          maxLength={254}
           placeholder="Your email address"
           required
           value={formData.email}
@@ -189,6 +191,7 @@ function ContactForm() {
         <textarea
           id="message"
           name="message"
+          maxLength={2000}
           rows={5}
           placeholder="Write your message..."
           required
