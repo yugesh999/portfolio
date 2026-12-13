@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 function Navbar() {
   const [active, setActive] = useState("");
@@ -60,6 +61,8 @@ function Navbar() {
           <a href="#contact" className={linkClass("contact")}>
             Contact
           </a>
+
+          <ThemeToggle />
         </div>
       </div>
     </nav>
